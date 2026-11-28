@@ -30,12 +30,19 @@ afterEvaluate {
         type = STABLE
         displayName = "Authenticate ${project.version}"
         changelog = rootProject.file("changelog.md").readText(Charsets.UTF_8)
-        modLoaders.add("fabric")
+        val version = VersionNumber.parse(findProperty("minecraft.version").toString())
+        val modrinthPublishing = gradle.startParameter.taskNames.any {
+            it.substringAfterLast(':').let { name -> name == "publishModrinth" || name == "publishMods" }
+        }
+        modLoaders.add(
+            if (modrinthPublishing && version < VersionNumber.parse("1.14.4")) "legacy-fabric" else "fabric"
+        )
 
         curseforge {
             projectId = "1315021"
             accessToken = providers.gradleProperty("curseforge.token")
             minecraftVersions.add(property("minecraft.version").toString())
+            server = true
             requires(
                 "fabric-language-kotlin",
                 "fabric-database-h2",

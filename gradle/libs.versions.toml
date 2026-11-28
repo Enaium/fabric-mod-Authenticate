@@ -2,12 +2,13 @@
 kotlin = "2.4.20"
 fabricKotlin = "1.14.1+kotlin.2.4.20"
 ksp = "2.3.12"
-jimmer = "1.0.5+jimmer.0.12.2"
-jimmer-ksp = "0.12.2"
+jimmer = "1.0.6+jimmer.0.12.6"
+jimmer-ksp = "0.12.6"
 h2 = "1.0.1+h2.2.5.250"
 gson = "2.2.4"
 guava = "15.0"
-loom = "1.16-SNAPSHOT"
+loom = "1.19-SNAPSHOT"
+legacyLooming = "1.16-SNAPSHOT"
 publish = "2.2.1"
 fmg = "0.0.8"
 jackson = "2.21.0"
@@ -21,7 +22,7 @@ gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 loom = { module = "net.fabricmc:fabric-loom", version.ref = "loom" }
-legacy-looming = { module = "net.legacyfabric:legacy-looming", version.ref = "loom" }
+legacy-looming = { module = "net.legacyfabric:legacy-looming", version.ref = "legacyLooming" }
 publish = { module = "me.modmuss50.mod-publish-plugin:me.modmuss50.mod-publish-plugin.gradle.plugin", version.ref = "publish" }
 fmg = { module = "cn.enaium.fabric-multi-game:cn.enaium.fabric-multi-game.gradle.plugin", version.ref = "fmg" }
 jackson = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
